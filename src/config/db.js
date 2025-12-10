@@ -1,10 +1,7 @@
 const mongoose = require("mongoose");
 const DatabaseURL = process.env.MONGODB_URL;
 
-mongoose.connect(DatabaseURL, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+mongoose.connect(DatabaseURL);
 
 const db = mongoose.connection;
 
