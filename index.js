@@ -7,18 +7,14 @@ const PORT = process.env.PORT || 3001;
 
 require("./src/config/db");
 
-// const otpRoutes = require("");
+const otpRoutes = require("./src/routes/otp_routes");
 
 app.use(cors());
 
 app.use(express.json());
 
 // Routes
-
-app.get("/", (req, res) => {
-  res.json({ message: "Hello, World!" });
-});
-// app.use("/otp", otpRoutes);
+app.use("/otp", otpRoutes);
 
 module.exports = app;
 
