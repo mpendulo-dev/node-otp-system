@@ -5,7 +5,10 @@ exports.generate = async (req, res) => {
 
   try {
     await otpService.generateOtp(email);
-    res.status(200).send("OTP sent successfully");
+    return res.status(200).json({
+      success: true,
+      message: "OTP sent successfully",
+    });
   } catch (error) {
     console.error(error);
     res.status(500).send("Error generating OTP");
@@ -19,9 +22,15 @@ exports.verify = async (req, res) => {
     const isValid = await otpService.verifyOtp(email, otp);
 
     if (isValid) {
-      res.status(200).send("OTP verified successfully");
+      return res.status(200).json({
+        success: true,
+        message: "OTP verified successfully",
+      });
     } else {
-      res.status(400).send("Invalid OTP");
+      return res.status(400).json({
+        success: false,
+        message: "Invalid OTP",
+      });
     }
   } catch (error) {
     console.error(error);
